@@ -41,9 +41,23 @@ jobs:
           output: sbom.json
           exit-code: '0'
 
-      - name: Upload SBOM
+       - name: Upload SBOM
         uses: actions/upload-artifact@v4
         with:
           name: container-sbom
           path: sbom.json
-                
+
+      - name: Install Cosign
+        uses: sigstore/cosign-installer@v3.8.2
+
+      - name: Sign SBOM
+        run: |
+          cosign sign-blob sbom.json \
+            --yes \
+            --bundle sbom.bundle
+
+      - name: Upload SBOM Signature
+        uses: actions/upload-artifact@v4
+        with:
+          name: sbom-signature
+          path: sbom.bundle
