@@ -13,7 +13,7 @@ jobs:
     name: Build and Scan Docker Image
     runs-on: ubuntu-latest
 
-    steps:
+        steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
@@ -29,3 +29,18 @@ jobs:
           ignore-unfixed: true
           vuln-type: os,library
           severity: CRITICAL
+
+      - name: Generate SBOM
+        uses: aquasecurity/trivy-action@v0.36.0
+        with:
+          image-ref: student-security-app:latest
+          format: cyclonedx
+          output: sbom.json
+          exit-code: '0'
+
+      - name: Upload SBOM
+        uses: actions/upload-artifact@v4
+        with:
+          name: container-sbom
+          path: sbom.json
+                
