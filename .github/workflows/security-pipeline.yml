@@ -10,7 +10,7 @@ on:
 
 jobs:
   build:
-    name: Build Docker Image
+    name: Build and Scan Docker Image
     runs-on: ubuntu-latest
 
     steps:
@@ -19,3 +19,13 @@ jobs:
 
       - name: Build Docker Image
         run: docker build -t student-security-app:latest .
+
+      - name: Scan Image with Trivy
+        uses: aquasecurity/trivy-action@0.28.0
+        with:
+          image-ref: student-security-app:latest
+          format: table
+          exit-code: '1'
+          ignore-unfixed: true
+          vuln-type: os,library
+          severity: CRITICAL
