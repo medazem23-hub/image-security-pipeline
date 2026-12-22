@@ -13,4 +13,8 @@ Diese Auswahl enthält zentrale Screenshots für die Projektdokumentation. Die B
 | `05-github-actions-job-steps.webp` | Pipeline-Schritte in GitHub Actions |
 | `06-successful-workflow-run.webp` | Erfolgreicher Workflow-Lauf |
 | `07-azure-cli-installation-check.png` | Azure-CLI-Version auf dem lokalen Rechner |
-
+| `08-sbom-generation.png` | Erstellung der SBOM mit Trivy |
+| `09-cosign-sbom-signing.png` | Signierung der SBOM mit Cosign |
+| `10-cosign-sbom-verification.png` | Verifizierung der SBOM-Signatur |
+| `11-cosign-image-signing.png` | Signierung des Docker-Images mit Cosign |
+| `12-cosign-image-verification.png` | Erfolgreiche Verifizierung der Docker-Image-Signatur |
