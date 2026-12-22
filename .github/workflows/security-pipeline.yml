@@ -47,6 +47,12 @@ jobs:
           severity: CRITICAL
       - name: Push Docker Image to ACR
         run: docker push ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}:latest
+      - name: Install Cosign
+        uses: sigstore/cosign-installer@v3.8.2
+
+      - name: Sign Docker Image
+        run: |
+          cosign sign --yes ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}:latest
 
       - name: Generate SBOM
         uses: aquasecurity/trivy-action@v0.36.0
