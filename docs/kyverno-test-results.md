@@ -77,14 +77,14 @@ The implementation demonstrates container image admission control using Cosign a
 ### 1. Signed Image Accepted
 The signed container image from Azure Container Registry was successfully admitted by Kyverno.
 
-![Signed image accepted](../image-security-pipeline-docs/docs/screenshots/20-signed-image-accepted.png)
+![Signed image accepted](../image-security-pipeline-docs/docs/screenshots/20-signed-image-accepted.png.png)
 
 ### 2. Unsigned Image Blocked
 Kyverno successfully denied the unsigned image because no valid Cosign signature was found.
 
-![Unsigned image blocked](../image-security-pipeline-docs/docs/screenshots/21-unsigned-image-blocked.png)
+![Unsigned image blocked](../image-security-pipeline-docs/docs/screenshots/21-unsigned-image-blocked.png.png)
 
 ### 3. Kyverno Policies Ready
 All three Kyverno policies were successfully registered and reported READY.
 
-![Kyverno policies ready](../image-security-pipeline-docs/docs/screenshots/22-kyverno-all-policies-ready.png)
+![Kyverno policies ready](../image-security-pipeline-docs/docs/screenshots/22-kyverno-all-policies-ready.png.png)
