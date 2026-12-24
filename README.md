@@ -13,7 +13,7 @@ The signed container images and signatures are stored in Azure Container Registr
 For the Kubernetes deployment stage, a local Kubernetes cluster is operated using Docker Desktop and kind. Kyverno enforces admission policies to verify image signatures and restrict which images can be deployed.
 
 ## Architecture
-
+![Image Security Pipeline Architecture](image-security-pipeline-docs/architecture-overview.png)
 
 
 ## Technologies Used
