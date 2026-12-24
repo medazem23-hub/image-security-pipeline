@@ -18,3 +18,25 @@ Diese Auswahl enthält zentrale Screenshots für die Projektdokumentation. Die B
 | `10-cosign-sbom-verification.png` | Verifizierung der SBOM-Signatur |
 | `11-cosign-image-signing.png` | Signierung des Docker-Images mit Cosign |
 | `12-cosign-image-verification.png` | Erfolgreiche Verifizierung der Docker-Image-Signatur |
+## Architekturübersicht
+
+Die Architekturübersicht zeigt den vollständigen Ablauf der Image Security Pipeline – von GitHub Actions über Azure Container Registry bis zur lokalen Kubernetes-Umgebung mit Kyverno.
+
+### Architekturdiagramm
+
+![Image Security Pipeline Architecture](architecture-overview.png)
+
+### Quelldateien
+
+- `architecture-overview.png` – Architekturdiagramm als Bild
+- `Image-Security-Pipeline.drawio` – Bearbeitbare draw.io-Quelldatei
+
+### Implementierte Sicherheitskontrollen
+
+- Trivy Vulnerability Scanning
+- SBOM Generation
+- Cosign Image and SBOM Signing
+- Azure Container Registry
+- Kyverno Admission Control
+- Blockierung unsignierter Images
+- Blockierung von `latest`-Tags und fremden Registries
