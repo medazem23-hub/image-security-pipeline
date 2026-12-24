@@ -50,6 +50,7 @@ Three security policies have been implemented:
 3. **Verify image signature** – Requires a valid Cosign signature from the authorized GitHub Actions identity.
 
 ## Project Documentation
+- [Kyverno Security Policy Test Results](docs/kyverno-test-results.md)
 
 Screenshots and architecture documentation are available in the `image-security-pipeline-docs` directory.
 
